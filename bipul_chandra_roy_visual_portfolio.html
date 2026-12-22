@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bipul Chandra Roy — Executive | Operations & Academic Content Management</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a1a1aa;
+            border-radius: 999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+        }
+
+        /* Live Edit Mode Visual Indicators */
+        body.edit-mode [data-editable] {
+            outline: 1.5px dashed #f97316;
+            outline-offset: 3px;
+            border-radius: 4px;
+            cursor: text;
+            transition: background-color 0.2s ease;
+        }
+        body.edit-mode [data-editable]:hover {
+            background-color: rgba(249, 115, 22, 0.08);
+        }
+        body.edit-mode [data-editable]:focus {
+            outline: 2px solid #f97316;
+            background-color: rgba(249, 115, 22, 0.12);
+        }
+
+        /* Subtle Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Hover Zoom */
+        .capability-card .visual-box {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .capability-card:hover .visual-box {
+            transform: scale(1.04);
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-orange-500 selection:text-white transition-colors duration-300">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-zinc-50/85 dark:bg-zinc-950/85 backdrop-blur-md border-b border-zinc-200/70 dark:border-zinc-800/70 transition-colors">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Logo / Name -->
+            <a href="#home" class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 flex items-center justify-center text-sm font-serif italic shrink-0">B</span>
+                <span data-editable="true" id="brand-name">Bipul Chandra Roy</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                <a href="#home" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Home</a>
+                <a href="#experience" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Experience</a>
+                <a href="#capabilities" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Capabilities</a>
+                <a href="#skills" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Skills</a>
+                <a href="#education" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Education</a>
+                <a href="#contact" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-3">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" aria-label="Toggle Dark/Light Theme" class="w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                    <i class="fa-solid fa-moon text-sm dark:hidden"></i>
+                    <i class="fa-solid fa-sun text-sm hidden dark:inline text-amber-400"></i>
+                </button>
+
+                <!-- Contact CTA (Desktop) -->
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-medium hover:opacity-90 transition-opacity">
+                    <span>Get in Touch</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-6 py-5 space-y-4">
+            <a href="#home" class="block text-base font-medium mobile-link">Home</a>
+            <a href="#experience" class="block text-base font-medium mobile-link">Experience</a>
+            <a href="#capabilities" class="block text-base font-medium mobile-link">Capabilities</a>
+            <a href="#skills" class="block text-base font-medium mobile-link">Skills</a>
+            <a href="#education" class="block text-base font-medium mobile-link">Education</a>
+            <a href="#contact" class="block text-base font-medium mobile-link">Contact</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-24 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="lg:col-span-7 space-y-7">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium tracking-wide uppercase">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span data-editable="true" id="hero-badge">Executive — Operations & Academic Content Management</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08]" data-editable="true" id="hero-title">
+                    Bipul Chandra <span class="font-serif italic font-normal text-orange-500">Roy</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed" data-editable="true" id="hero-subtitle">
+                    Self-motivated and target-oriented professional with a strong drive to achieve organizational targets. Experienced in administrative support and executive operations, with a proven ability to work efficiently under pressure and meet strict deadlines. Confident and highly dedicated to work, seeking to leverage my strong communication skills and professional knowledge to display maximum performance and drive continuous growth within a well-established organization.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#experience" class="px-7 py-3.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium text-sm hover:scale-[1.02] active:scale-[0.98] transition-transform inline-flex items-center gap-2 shadow-lg shadow-zinc-900/10 dark:shadow-none">
+                        <span>View Experience</span>
+                        <i class="fa-solid fa-arrow-down-right text-xs"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/bipul-roy-laxman/" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full border border-zinc-300 dark:border-zinc-700 font-medium text-sm hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors inline-flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-sky-600 dark:text-sky-400"></i>
+                        <span>LinkedIn Profile</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Editorial Showcase Card -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/5] bg-gradient-to-br from-zinc-900 via-zinc-800 to-orange-950 shadow-2xl border border-zinc-200/80 dark:border-zinc-800">
+                    <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f97316;stop-opacity:0.85" />
+                                <stop offset="55%" style="stop-color:#18181b;stop-opacity:0.92" />
+                                <stop offset="100%" style="stop-color:#09090b;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="heroGlow" cx="50%" cy="32%" r="55%">
+                                <stop offset="0%" style="stop-color:#fed7aa;stop-opacity:0.32" />
+                                <stop offset="100%" style="stop-color:#000000;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="400" height="500" fill="url(#heroGrad)" />
+                        <circle cx="200" cy="170" r="140" fill="url(#heroGlow)" />
+                        <circle cx="200" cy="210" r="92" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+                        <circle cx="200" cy="210" r="136" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="6 6" />
+                        <text x="50%" y="41%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-family="Playfair Display, serif" font-style="italic" font-size="30">Operations &amp;</text>
+                        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-family="Playfair Display, serif" font-size="24">Academic Content</text>
+                        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-family="Plus Jakarta Sans, sans-serif" font-size="10" letter-spacing="3.5">SHIKHO • SOHOPATHI • MEDICO</text>
+                    </svg>
+
+                    <!-- Bottom Overlay Tag -->
+                    <div class="absolute bottom-5 inset-x-5 p-4 rounded-2xl bg-white/90 dark:bg-zinc-950/85 backdrop-blur-md border border-white/40 dark:border-zinc-700/50 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">Location</p>
+                            <p class="text-sm font-semibold" data-editable="true" id="hero-location">West Razabazar, Dhaka</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">Experience</p>
+                            <p class="text-sm font-semibold" data-editable="true" id="hero-exp">6+ Years</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Highlights / Stats Strip -->
+        <div class="grid sm:grid-cols-3 gap-5 mt-14 pt-10 border-t border-zinc-200 dark:border-zinc-800/80 reveal">
+            <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <p class="text-3xl font-bold text-orange-500 mb-1" data-editable="true">6+ Years</p>
+                <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300" data-editable="true">Experience in EdTech & Academic Operations</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <p class="text-3xl font-bold text-orange-500 mb-1" data-editable="true">3 Leading Orgs</p>
+                <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300" data-editable="true">Shikho, Online Sohopathi & Medico</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <p class="text-lg font-bold text-zinc-900 dark:text-white mb-1" data-editable="true">Core Focus</p>
+                <p class="text-sm font-medium text-zinc-600 dark:text-zinc-400" data-editable="true">Equation Typing, Print Formatting, CMS & QA</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 1: WORK EXPERIENCE ==================== -->
+    <section id="experience" class="py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800/80">
+        <div class="max-w-2xl mb-14 reveal">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500 mb-3">Career Journey</p>
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight" data-editable="true">Work Experience</h2>
+        </div>
+
+        <div class="relative border-l-2 border-zinc-200 dark:border-zinc-800 ml-3 sm:ml-6 space-y-12 reveal">
+            <!-- Experience 1: Shikho -->
+            <div class="relative pl-8 sm:pl-12">
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-orange-500 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-orange-500/40 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold" data-editable="true">Executive | Operation Department</h3>
+                            <p class="text-orange-500 font-semibold text-sm sm:text-base mt-0.5" data-editable="true">Shikho Technologies Bangladesh Ltd</p>
+                        </div>
+                        <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 w-fit" data-editable="true">March 2024 – Present</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 list-disc list-inside" data-editable="true">
+                        <li>Typing all academic subjects with complex equations.</li>
+                        <li>Formatted academic materials for print publication.</li>
+                        <li>Managed content organization, updates, and CMS validation for accuracy.</li>
+                        <li>Conducted regular QA checks on the Shikho app for optimal functionality.</li>
+                        <li>Coordinated with internal teams to deliver academic and operational tasks on schedule.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Experience 2: Online Sohopathi -->
+            <div class="relative pl-8 sm:pl-12">
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-orange-500/40 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold" data-editable="true">Executive | Operation Department</h3>
+                            <p class="text-orange-500 font-semibold text-sm sm:text-base mt-0.5" data-editable="true">Online Sohopathi</p>
+                        </div>
+                        <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 w-fit" data-editable="true">November 2021 – June 2023</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 list-disc list-inside" data-editable="true">
+                        <li>Typing all academic subjects with complex equations.</li>
+                        <li>Formatted academic materials for print publication.</li>
+                        <li>Managed content organization, updates, and CMS validation for accuracy.</li>
+                        <li>Coordinated with internal teams to deliver academic and operational tasks on schedule.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Experience 3: Medico -->
+            <div class="relative pl-8 sm:pl-12">
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-orange-500/40 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold" data-editable="true">Executive | Operation Department</h3>
+                            <p class="text-orange-500 font-semibold text-sm sm:text-base mt-0.5" data-editable="true">Medico Medical Coaching Centre</p>
+                        </div>
+                        <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 w-fit" data-editable="true">September 2018 – October 2021</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 list-disc list-inside" data-editable="true">
+                        <li>Typing all academic subjects with complex equations.</li>
+                        <li>Formatted academic materials for print publication.</li>
+                        <li>Managed content organization, updates, and CMS validation for accuracy.</li>
+                        <li>Coordinated with internal teams to deliver academic and operational tasks on schedule.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: CORE CAPABILITIES SHOWCASE ==================== -->
+    <section id="capabilities" class="py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800/80">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500 mb-3">Visual Showcase</p>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight" data-editable="true">Core Capabilities</h2>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 transition-all">All</button>
+                <button data-filter="content" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">Content & Publishing</button>
+                <button data-filter="cms" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">Operations & CMS</button>
+                <button data-filter="qa" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all">QA & Coordination</button>
+            </div>
+        </div>
+
+        <!-- Showcase Cards Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7" id="capabilities-grid">
+            <!-- Card 1 -->
+            <article class="capability-card group cursor-pointer reveal" data-category="content" data-id="0">
+                <div class="rounded-3xl overflow-hidden aspect-[4/3] bg-zinc-200 dark:bg-zinc-900 mb-4 relative">
+                    <div class="visual-box w-full h-full bg-gradient-to-br from-orange-500 via-amber-600 to-rose-700 flex items-center justify-center p-8 text-white">
+                        <div class="text-center">
+                            <span class="font-serif italic text-3xl sm:text-4xl block mb-2">f(x) = ∑ αx²</span>
+                            <span class="text-[10px] tracking-[0.28em] uppercase opacity-85">STEM Equation Typesetting</span>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-end justify-end p-5">
+                        <span class="w-10 h-10 rounded-full bg-white text-zinc-900 flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all shadow-lg">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <h3 class="font-semibold text-lg group-hover:text-orange-500 transition-colors" data-editable="true">Academic Equation Typing & Typesetting</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Complex STEM & academic subject equations formatted with precision.</p>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="capability-card group cursor-pointer reveal" data-category="content" data-id="1">
+                <div class="rounded-3xl overflow-hidden aspect-[4/3] bg-zinc-200 dark:bg-zinc-900 mb-4 relative">
+                    <div class="visual-box w-full h-full bg-gradient-to-tr from-emerald-900 via-teal-700 to-emerald-500 flex items-center justify-center p-8 text-white">
+                        <div class="border border-white/60 rounded-2xl p-5 text-center backdrop-blur-sm bg-white/10">
+                            <i class="fa-solid fa-book-open text-3xl mb-2 block opacity-90"></i>
+                            <span class="font-serif text-xl font-semibold block">Print Ready</span>
+                            <span class="text-[10px] tracking-[0.2em] uppercase opacity-80">Study Guides & Sheets</span>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-end justify-end p-5">
+                        <span class="w-10 h-10 rounded-full bg-white text-zinc-900 flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all shadow-lg">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <h3 class="font-semibold text-lg group-hover:text-orange-500 transition-colors" data-editable="true">Print Publication Formatting</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Structuring academic materials and study guides ready for print.</p>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="capability-card group cursor-pointer reveal" data-category="cms" data-id="2">
+                <div class="rounded-3xl overflow-hidden aspect-[4/3] bg-zinc-200 dark:bg-zinc-900 mb-4 relative">
+                    <div class="visual-box w-full h-full bg-gradient-to-br from-zinc-900 via-indigo-950 to-slate-800 flex items-center justify-center p-8 text-white">
+                        <div class="w-full max-w-[210px] border border-white/20 rounded-xl p-4 backdrop-blur-sm bg-white/5">
+                            <div class="flex items-center justify-between mb-3 text-[10px] text-white/70 uppercase tracking-widest">
+                                <span>CMS Panel</span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <div class="h-2 w-3/4 bg-white/40 rounded mb-2"></div>
+                            <div class="h-2 w-full bg-white/20 rounded mb-3"></div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="h-10 bg-indigo-500/40 rounded-lg"></div>
+                                <div class="h-10 bg-emerald-500/30 rounded-lg"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-end justify-end p-5">
+                        <span class="w-10 h-10 rounded-full bg-white text-zinc-900 flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all shadow-lg">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <h3 class="font-semibold text-lg group-hover:text-orange-500 transition-colors" data-editable="true">CMS Organization & Validation</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Managing content updates, structuring, and accuracy checks in CMS.</p>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="capability-card group cursor-pointer reveal" data-category="qa" data-id="3">
+                <div class="rounded-3xl overflow-hidden aspect-[4/3] bg-zinc-200 dark:bg-zinc-900 mb-4 relative">
+                    <div class="visual-box w-full h-full bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900 flex items-center justify-center p-8 text-white">
+                        <div class="text-center">
+                            <i class="fa-solid fa-shield-halved text-4xl mb-3 opacity-90"></i>
+                            <span class="font-serif italic text-2xl block">App QA Checks</span>
+                            <span class="text-[10px] tracking-[0.25em] uppercase opacity-75">Quality Assurance</span>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-end justify-end p-5">
+                        <span class="w-10 h-10 rounded-full bg-white text-zinc-900 flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all shadow-lg">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <h3 class="font-semibold text-lg group-hover:text-orange-500 transition-colors" data-editable="true">EdTech App QA Testing</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Conducting regular QA checks on the Shikho app for smooth functionality.</p>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="capability-card group cursor-pointer reveal" data-category="qa" data-id="4">
+                <div class="rounded-3xl overflow-hidden aspect-[4/3] bg-zinc-200 dark:bg-zinc-900 mb-4 relative">
+                    <div class="visual-box w-full h-full bg-gradient-to-br from-violet-700 via-purple-800 to-zinc-950 flex items-center justify-center p-8 text-white">
+                        <div class="text-center">
+                            <i class="fa-solid fa-people-group text-4xl mb-3 opacity-90"></i>
+                            <span class="font-serif italic text-2xl block">Team Delivery</span>
+                            <span class="text-[10px] tracking-[0.25em] uppercase opacity-75">On Strict Deadlines</span>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-end justify-end p-5">
+                        <span class="w-10 h-10 rounded-full bg-white text-zinc-900 flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all shadow-lg">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <h3 class="font-semibold text-lg group-hover:text-orange-500 transition-colors" data-editable="true">Cross-Team Operational Coordination</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Delivering academic and operational tasks on strict schedules.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: SKILLS & QUALITIES ==================== -->
+    <section id="skills" class="py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800/80">
+        <div class="max-w-2xl mb-14 reveal">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500 mb-3">Strengths</p>
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight" data-editable="true">Skills & Qualities</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-square-root-variable"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base mb-1" data-editable="true">Complex Academic Equation Typing</h3>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400" data-editable="true">Fast and accurate typesetting across STEM & academic subjects.</p>
+                </div>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-file-word"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base mb-1" data-editable="true">Microsoft Office Suite</h3>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400" data-editable="true">MS Word, MS Excel, MS PowerPoint for documentation & reporting.</p>
+                </div>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base mb-1" data-editable="true">CMS Management & Content Validation</h3>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400" data-editable="true">Structured content updates and thorough accuracy verification.</p>
+                </div>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-print"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base mb-1" data-editable="true">Print Publication Formatting</h3>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400" data-editable="true">Clean layout preparation for academic books and lecture sheets.</p>
+                </div>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base mb-1" data-editable="true">Digital Communication</h3>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400" data-editable="true">Email, Internet Browsing & Modern Communication Technology.</p>
+                </div>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base mb-1" data-editable="true">Core Work Ethic</h3>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400" data-editable="true">Self-Motivated, Target-Oriented, Flexible & Dedicated.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: EDUCATION ==================== -->
+    <section id="education" class="py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800/80">
+        <div class="max-w-2xl mb-14 reveal">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500 mb-3">Academic Background</p>
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight" data-editable="true">Education</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 reveal">
+            <!-- MA -->
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-semibold" data-editable="true">2019</span>
+                    <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" data-editable="true">CGPA: 2.75</span>
+                </div>
+                <h3 class="text-xl font-bold" data-editable="true">Master of Arts (MA) in History</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Nilphamari Govt. College, Nilphamari</p>
+            </div>
+
+            <!-- BA -->
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-semibold" data-editable="true">2018</span>
+                    <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" data-editable="true">CGPA: 2.90</span>
+                </div>
+                <h3 class="text-xl font-bold" data-editable="true">Bachelor of Arts (BA) in History</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Nilphamari Govt. College, Nilphamari</p>
+            </div>
+
+            <!-- HSC -->
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs font-semibold" data-editable="true">2014</span>
+                    <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" data-editable="true">GPA: 3.80</span>
+                </div>
+                <h3 class="text-xl font-bold" data-editable="true">Higher Secondary School Certificate (H.S.C.) in Humanities</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Dimla Islamia Degree College, Dimla, Nilphamari</p>
+            </div>
+
+            <!-- SSC -->
+            <div class="p-7 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs font-semibold" data-editable="true">2012</span>
+                    <span class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" data-editable="true">GPA: 4.38</span>
+                </div>
+                <h3 class="text-xl font-bold" data-editable="true">Secondary School Certificate (S.S.C.) in Humanities</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1" data-editable="true">Dimla Rani Brinda Rani Govt. High School, Nilphamari</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 5: PROFESSIONAL REFERENCE & CONTACT ==================== -->
+    <section id="contact" class="py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-zinc-200 dark:border-zinc-800/80">
+        <!-- Reference Card -->
+        <div class="mb-14 p-6 sm:p-8 rounded-3xl bg-zinc-100/80 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 reveal">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500 mb-3">Professional Reference</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-xl font-bold" data-editable="true">Md. Sahidul Islam Turab</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5" data-editable="true">Deputy Manager, Operations — Shikho Technologies Bangladesh Ltd.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-sm">
+                    <span class="px-4 py-2 rounded-full bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 font-medium" data-editable="true">
+                        <i class="fa-solid fa-phone text-orange-500 mr-2 text-xs"></i>01946921337
+                    </span>
+                    <span class="px-4 py-2 rounded-full bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400" data-editable="true">
+                        Relation: Professional
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12 reveal">
+            <!-- Left Contact Info -->
+            <div class="lg:col-span-5 space-y-6">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500">Get in Touch</p>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight" data-editable="true">
+                    Let's work together.
+                </h2>
+                <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed" data-editable="true">
+                    Feel free to reach out for executive operations, academic content management, or collaboration opportunities.
+                </p>
+
+                <!-- Email Copy Box -->
+                <div class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
+                    <span id="contact-email" data-editable="true" class="text-sm sm:text-base font-medium truncate">bipulr180@gmail.com</span>
+                    <button id="copy-email-btn" class="px-4 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-medium hover:opacity-90 transition-opacity shrink-0">
+                        <i class="fa-regular fa-copy mr-1.5"></i>Copy Email
+                    </button>
+                </div>
+
+                <!-- Phone & Location -->
+                <div class="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-orange-500 w-4"></i>
+                        <span data-editable="true">+8801842095589</span>
+                    </p>
+                    <p class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-orange-500 w-4 mt-1"></i>
+                        <span data-editable="true">49/5A Indra Road, West Razabazar, Dhaka, Bangladesh</span>
+                    </p>
+                </div>
+
+                <!-- Social Link -->
+                <div class="pt-2">
+                    <a href="https://www.linkedin.com/in/bipul-roy-laxman/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-colors text-sm font-medium">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                        <span>Connect on LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Contact Form -->
+            <div class="lg:col-span-7">
+                <form id="contact-form" class="p-6 sm:p-10 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="name" class="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2">Your Name</label>
+                            <input type="text" id="name" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2">Email Address</label>
+                            <input type="email" id="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2">Message</label>
+                        <textarea id="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-orange-500 transition-colors text-sm resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-orange-500 text-white font-medium text-sm hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/20">
+                        Send Message <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
+                    </button>
+                    <p id="form-feedback" class="hidden text-sm text-emerald-600 dark:text-emerald-400 font-medium pt-1">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> Thank you! Your message has been submitted successfully.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-10 px-5 sm:px-8 border-t border-zinc-200 dark:border-zinc-800/80 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+        <p data-editable="true">© 2026 Bipul Chandra Roy. All rights reserved.</p>
+        <p class="text-xs">Executive — Operations & Academic Content Management</p>
+    </footer>
+
+    <!-- ==================== CAPABILITY DETAIL MODAL ==================== -->
+    <div id="capability-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl relative">
+            <button id="close-modal" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center backdrop-blur-md transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-visual" class="h-56 w-full flex items-center justify-center text-white"></div>
+            <div class="p-6 sm:p-8 space-y-3">
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-semibold uppercase tracking-wider">Category</span>
+                <h3 id="modal-title" class="text-2xl font-bold">Title</h3>
+                <p id="modal-desc" class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING LIVE EDIT TOOLBAR ==================== -->
+    <div id="edit-toolbar" class="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-zinc-900/95 dark:bg-white/95 text-white dark:text-zinc-900 p-2 rounded-full shadow-2xl border border-zinc-700/50 dark:border-zinc-300/50 backdrop-blur-md">
+        <button id="toggle-edit-btn" class="px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 hover:bg-white/10 dark:hover:bg-black/10 transition-colors">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span id="edit-btn-text">Edit Mode</span>
+        </button>
+
+        <div id="edit-extra-controls" class="hidden items-center gap-1 pr-1 border-l border-zinc-700 dark:border-zinc-300 pl-2">
+            <button id="download-html-btn" title="Download Edited HTML" class="px-3 py-2 rounded-full bg-orange-500 text-white text-xs font-semibold hover:bg-orange-600 transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i>
+                <span class="hidden sm:inline">Save HTML</span>
+            </button>
+            <button id="reset-edit-btn" title="Reset Changes" class="w-8 h-8 rounded-full hover:bg-white/10 dark:hover:bg-black/10 flex items-center justify-center text-xs transition-colors">
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 translate-y-[-20px] opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs sm:text-sm font-medium shadow-xl">
+        Notification message
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const capabilitiesData = [
+            {
+                title: "Academic Equation Typing & Typesetting",
+                category: "Content & Publishing",
+                desc: "Expert in typing complex academic equations across Physics, Chemistry, Mathematics, and other subjects with high accuracy and clean formatting for both digital platforms and print materials.",
+                gradient: "bg-gradient-to-br from-orange-500 via-amber-600 to-rose-700",
+                label: "f(x) = ∑ αx²"
+            },
+            {
+                title: "Print Publication Formatting",
+                category: "Content & Publishing",
+                desc: "Experienced in structuring, proofreading, and formatting academic lecture sheets, books, and study guides so they are crisp, consistent, and ready for print publication.",
+                gradient: "bg-gradient-to-tr from-emerald-900 via-teal-700 to-emerald-500",
+                label: "Print Ready"
+            },
+            {
+                title: "CMS Organization & Validation",
+                category: "Operations & CMS",
+                desc: "Hands-on management of content organization, regular updates, and CMS validation checks to ensure academic content remains accurate, properly categorized, and error-free.",
+                gradient: "bg-gradient-to-br from-zinc-900 via-indigo-950 to-slate-800",
+                label: "CMS Validation"
+            },
+            {
+                title: "EdTech App QA Testing",
+                category: "QA & Coordination",
+                desc: "Conducting regular quality assurance (QA) checks on the Shikho app to verify content rendering, equation display, and optimal user functionality across academic modules.",
+                gradient: "bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900",
+                label: "App QA Checks"
+            },
+            {
+                title: "Cross-Team Operational Coordination",
+                category: "QA & Coordination",
+                desc: "Collaborating closely with internal academic and operational teams to track progress, solve bottlenecks, and deliver all tasks efficiently on strict deadlines.",
+                gradient: "bg-gradient-to-br from-violet-700 via-purple-800 to-zinc-950",
+                label: "Team Delivery"
+            }
+        ];
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-[-20px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-[-20px]');
+            }, 2600);
+        }
+
+        // Dark / Light Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Filterable Capabilities Showcase
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const capabilityCards = document.querySelectorAll('.capability-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-zinc-900', 'dark:bg-white', 'text-white', 'dark:text-zinc-900');
+                    b.classList.add('border', 'border-zinc-200', 'dark:border-zinc-800');
+                });
+                btn.classList.add('active', 'bg-zinc-900', 'dark:bg-white', 'text-white', 'dark:text-zinc-900');
+                btn.classList.remove('border', 'border-zinc-200', 'dark:border-zinc-800');
+
+                const filter = btn.getAttribute('data-filter');
+                capabilityCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    card.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('capability-modal');
+        const closeModal = document.getElementById('close-modal');
+
+        capabilityCards.forEach(card => {
+            card.addEventListener('click', () => {
+                if (document.body.classList.contains('edit-mode')) return;
+                const data = capabilitiesData[card.getAttribute('data-id')];
+                if (!data) return;
+
+                document.getElementById('modal-title').textContent = data.title;
+                document.getElementById('modal-category').textContent = data.category;
+                document.getElementById('modal-desc').textContent = data.desc;
+
+                const modalVisual = document.getElementById('modal-visual');
+                modalVisual.className = `h-56 w-full flex items-center justify-center text-white ${data.gradient}`;
+                modalVisual.innerHTML = `<span class="font-serif italic text-3xl sm:text-4xl">${data.label}</span>`;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function hideModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        closeModal.addEventListener('click', hideModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) hideModal(); });
+
+        // Copy Email Button (iframe-safe)
+        document.getElementById('copy-email-btn').addEventListener('click', () => {
+            const emailText = document.getElementById('contact-email').innerText.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Email copied to clipboard!');
+        });
+
+        // Contact Form Submit
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('form-feedback').classList.remove('hidden');
+            e.target.reset();
+            showToast('Message sent successfully!');
+            setTimeout(() => document.getElementById('form-feedback').classList.add('hidden'), 5000);
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Built-in Live Edit Mode
+        const toggleEditBtn = document.getElementById('toggle-edit-btn');
+        const editBtnText = document.getElementById('edit-btn-text');
+        const extraControls = document.getElementById('edit-extra-controls');
+        const downloadBtn = document.getElementById('download-html-btn');
+        const resetBtn = document.getElementById('reset-edit-btn');
+        const editableElements = document.querySelectorAll('[data-editable="true"]');
+
+        let isEditMode = false;
+        const initialContentSnapshot = Array.from(editableElements).map(el => el.innerHTML);
+
+        toggleEditBtn.addEventListener('click', () => {
+            isEditMode = !isEditMode;
+            document.body.classList.toggle('edit-mode', isEditMode);
+            editableElements.forEach(el => el.setAttribute('contenteditable', isEditMode ? 'true' : 'false'));
+
+            if (isEditMode) {
+                editBtnText.textContent = 'Done Editing';
+                extraControls.classList.remove('hidden');
+                extraControls.classList.add('flex');
+                showToast('Edit Mode ON — click any dashed text to edit!');
+            } else {
+                editBtnText.textContent = 'Edit Mode';
+                extraControls.classList.add('hidden');
+                extraControls.classList.remove('flex');
+                showToast('Edit Mode OFF');
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            editableElements.forEach((el, idx) => el.innerHTML = initialContentSnapshot[idx]);
+            showToast('All text reset to original.');
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const wasEditing = document.body.classList.contains('edit-mode');
+            document.body.classList.remove('edit-mode');
+            editableElements.forEach(el => el.setAttribute('contenteditable', 'false'));
+
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'bipul-chandra-roy-portfolio.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            if (wasEditing) {
+                document.body.classList.add('edit-mode');
+                editableElements.forEach(el => el.setAttribute('contenteditable', 'true'));
+            }
+            showToast('Portfolio HTML downloaded!');
+        });
+    </script>
+</body>
+</html>
